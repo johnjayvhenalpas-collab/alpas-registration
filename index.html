@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form</title>
+  <style>
+    /* ====== Base Styles ====== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    /* ====== Form Container ====== */
+    .form-container {
+      background: #fff;
+      padding: 35px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      width: 380px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    /* ====== Labels & Inputs ====== */
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #6c63ff;
+      box-shadow: 0 0 6px rgba(108, 99, 255, 0.4);
+      outline: none;
+    }
+
+    /* ====== Button ====== */
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #6c63ff, #00b4d8);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #5a54e0, #0096c7);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    }
+
+    /* ====== Messages ====== */
+    .success-message, .error-message {
+      text-align: center;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .success-message {
+      color: #28a745;
+    }
+
+    .error-message {
+      color: #dc3545;
+    }
+
+    /* ====== Optional Small Text ====== */
+    .note {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <form id="registrationForm">
+      <h2>Create Account</h2>
+
+      <div class="error-message" id="errorMsg"></div>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="example@email.com" required>
+
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Choose a username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" name="confirm" placeholder="Re-enter password" required>
+
+      <label for="address">Street Address</label>
+      <input type="text" id="address" name="address" placeholder="123 Main St" required>
+
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" placeholder="City" required>
+
+      <label for="state">State / Province</label>
+      <input type="text" id="state" name="state" placeholder="State or Province" required>
+
+      <label for="zip">ZIP / Postal Code</label>
+      <input type="text" id="zip" name="zip" placeholder="Postal Code" required>
+
+      <label for="country">Country</label>
+      <select id="country" name="country" required>
+        <option value="">Select Country</option>
+        <option value="USA">United States</option>
+        <option value="CAN">Canada</option>
+        <option value="UK">United Kingdom</option>
+        <option value="AUS">Australia</option>
+        <option value="IND">India</option>
+        <option value="OTHER">Other</option>
+      </select>
+
+      <button type="submit">Register</button>
+
+      <p class="success-message" id="successMsg">✅ Registration Successful!</p>
+      <p class="note">By registering, you agree to our Terms & Privacy Policy.</p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const errorMsg = document.getElementById("errorMsg");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const fullname = form.fullname.value.trim();
+      const email = form.email.value.trim();
+      const username = form.username.value.trim();
+      const password = form.password.value;
+      const confirm = form.confirm.value;
+      const address = form.address.value.trim();
+      const city = form.city.value.trim();
+      const state = form.state.value.trim();
+      const zip = form.zip.value.trim();
+      const country = form.country.value;
+
+      if (!fullname || !email || !username || !password || !confirm || !address || !city || !state || !zip || !country) {
+        showError("Please fill in all fields.");
+        return;
+      }
+
+      if (password.length < 6) {
+        showError("Password must be at least 6 characters long.");
+        return;
+      }
+      
+      if (password !== confirm) {
+        showError("Passwords do not match!");
+        return;
+      }
+
+      successMsg.style.display = "block";
+      errorMsg.style.display = "none";
+
+      const userData = { fullname, email, username, address, city, state, zip, country };
+      localStorage.setItem("registeredUser", JSON.stringify(userData));
+
+      form.reset();
+    });
+
+    function showError(message) {
+      errorMsg.textContent = message;
+      errorMsg.style.display = "block";
+      successMsg.style.display = "none";
+    }
+  </script>
+</body>
+</html>
